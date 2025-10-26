@@ -1,0 +1,40 @@
+data:
+  tutorials_dir: "./tutorials"
+  cache_dir: "./data/cache"
+  manifest_path: "./data/manifest.jsonl"
+  ocr_language: "eng"
+  min_sensitivity: 0.5
+augmentation:
+  enable_smear: true
+  smear_intensity: 0.65
+  enable_timing_jitter: true
+  timing_jitter_std: 0.015
+  enable_horizontal_flip: true
+  enable_palette_jitter: true
+  palette_jitter_sigma: 4.0
+  enable_lighting_variants: true
+training:
+  accelerator: "cuda"
+  precision: "bf16-mixed"
+  batch_size: 8
+  num_workers: 8
+  max_epochs: 100
+  early_stopping_patience: 15
+  learning_rate: 1.0e-4
+  lr_scaling: true
+  lora_rank: 16
+  gradient_accumulation: 1
+  checkpoint_dir: "./checkpoints"
+  log_dir: "./logs"
+  base_model: "stabilityai/stable-diffusion-xl-base-1.0"
+loss:
+  mse_weight: 0.4
+  perceptual_weight: 0.3
+  contrastive_weight: 0.25
+  gradient_penalty_weight: 0.05
+export:
+  output_path: "./exports/pixel_art_lora.safetensors"
+  readme_template: "./README-GENERATED.md"
+  prompt_examples:
+    - "pixel loop forge:: chibi fighter performing a smear punch, vibrant palette"
+    - "pixel art isometric cottage at dusk with bounce lighting, slynyrd style"
